@@ -47,3 +47,11 @@ GROQ_MODEL="llama-3.1-8b-instant"
 
 - Do not commit `.env`.
 - First app start may take longer because embeddings/vector store initialization runs once.
+
+## Troubleshooting (Streamlit Cloud)
+
+If you see `TypeError: Descriptors cannot be created directly` from protobuf:
+
+- `requirements.txt` pins `protobuf>=3.20,<5` so pip does not install protobuf 5.x, which commonly triggers this with ChromaDB / gRPC.
+- The app sets `PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python` at startup before importing Chroma.
+- After changing dependencies, use **Reboot app** on Streamlit Cloud so the new environment is used.

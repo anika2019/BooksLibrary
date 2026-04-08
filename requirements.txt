@@ -4,3 +4,5 @@ python-dotenv
 pandas
 chromadb
 sentence-transformers
+# Avoid protobuf 5.x "Descriptors cannot be created directly" with Chroma / gRPC stacks on Streamlit Cloud
+protobuf>=3.20,<5

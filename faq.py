@@ -17,7 +17,7 @@ from __future__ import annotations
 import os
 
 # Must run before `import chromadb` (protobuf compatibility).
-os.environ.setdefault("PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION", "python")
+os.environ["PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION"] = "python"
 
 from pathlib import Path
 

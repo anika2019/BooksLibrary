@@ -1,7 +1,8 @@
 import os
 
-# ChromaDB → OpenTelemetry uses protobuf; pure-Python impl avoids import crashes on some hosts.
-os.environ.setdefault("PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION", "python")
+# ChromaDB / OpenTelemetry use protobuf; keep <5 in requirements.txt and force pure-Python impl
+# so Streamlit Cloud and mixed dependency trees avoid "Descriptors cannot be created directly".
+os.environ["PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION"] = "python"
 
 from pathlib import Path
 
